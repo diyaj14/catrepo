@@ -42,19 +42,18 @@ public class employeecontroller {
         return empService.delete(id);
     }
 
-    //update data
-//    @PutMapping("/departments/{id}")
-//    public DepartmenupdateDepartment(@RequestBody Department department,
-//                     @PathVariable("id") Long departmentId)
-//    {
-//        return departmentService.updateDepartment(
-//                department, departmentId);
-//    }
     @PutMapping("/update/{id}")
     public ResponseEntity<?> update(@RequestBody employeemodel employee, @PathVariable("id") Integer id){
         return empService.updateEmployee(employee,id);
-
-
     }
+
+    @PostMapping("/multiple")
+    public String acceptMultpile(@RequestBody List<employeemodel> employeemodels){
+        for (employeemodel emp: employeemodels){
+            empService.insert(emp);
+        }
+        return "Inserted successfully";
+    }
+
 }
 
