@@ -6,6 +6,7 @@ import com.employee.giraffe.model.employeemodel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,7 +20,7 @@ public class employeecontroller {
 
     //take data from user
     @PostMapping("/insert")
-    public employeemodel insert(@RequestBody employeemodel employee){
+    public ResponseEntity<?> insert(@RequestBody employeemodel employee){
         return empService.insert(employee);
 
     }
@@ -48,11 +49,14 @@ public class employeecontroller {
     }
 
     @PostMapping("/multiple")
-    public String acceptMultpile(@RequestBody List<employeemodel> employeemodels){
+    public ResponseEntity<?> acceptMultpile(@RequestBody List<employeemodel> employeemodels){
         for (employeemodel emp: employeemodels){
-            empService.insert(emp);
+            ResponseEntity<?> res =empService.insert(emp);
+            if(res.getStatusCode().isError()){
+                return new ResponseEntity<>("Failed",HttpStatus.BAD_REQUEST);
+            }
         }
-        return "Inserted successfully";
+        return new ResponseEntity<>("Inserted successfully",HttpStatus.ACCEPTED);
     }
 
 }

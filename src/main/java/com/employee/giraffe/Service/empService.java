@@ -18,8 +18,16 @@ public class empService {
         return employerepo.findById(id).orElse(null);
     }
 
-    public employeemodel insert(employeemodel employee) {
-        return employerepo.save(employee);
+    public ResponseEntity<?> insert(employeemodel employee) {
+        List<employeemodel> employees =employerepo.findAll();
+        for(employeemodel emp: employees){
+            if (emp.getId()==employee.getId()){
+                return new ResponseEntity<>("Employee with this ID already exists.", HttpStatus.BAD_REQUEST);
+            }
+        }
+
+        employeemodel savedEmployee = employerepo.save(employee);
+        return new ResponseEntity<>(savedEmployee,HttpStatus.CREATED);
     }
 
     public List<employeemodel> readAll() {
@@ -36,10 +44,17 @@ public class empService {
         if(emp==null){
             return new ResponseEntity<> (HttpStatus.NOT_FOUND);
         }
+        employee.setId(id);
+        if (employee.getName()!=null) {
+            emp.setName(employee.getName());
+        }
+        if(employee.getSalary()!=0) {
+            emp.setSalary(employee.getSalary());
+        }
+        if(employee.getDomain()!=null) {
+            emp.setDomain(employee.getDomain());
+        }
 
-        emp.setName(employee.getName());
-        emp.setSalary(employee.getSalary());
-        emp.setDomain(employee.getDomain());
         employerepo.save(emp);
         return new ResponseEntity<> (emp,HttpStatus.ACCEPTED);
     }
