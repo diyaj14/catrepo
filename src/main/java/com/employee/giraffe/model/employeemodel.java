@@ -9,7 +9,6 @@ import lombok.Data;
 @Table(name="employeemodel")
 public class employeemodel {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     private String name;
     private String domain;
