@@ -13,5 +13,9 @@ public class employeemodel {
     private String name;
     private String domain;
     private int salary;
+//    @OneToOne
+//    @JoinColumn(name = "employee_id", referencedColumnName = "id")
+//    private employeemodel employee;
+
 
 }
