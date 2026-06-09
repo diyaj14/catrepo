@@ -5,15 +5,17 @@ import com.employee.giraffe.dto.EmployeeResponse;
 import com.employee.giraffe.mapper.Usermapper;
 import com.employee.giraffe.model.employeemodel;
 import com.employee.giraffe.repo.employerepo;
+import org.springframework.data.domain.Page;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import org.springframework.data.domain.Pageable;
 import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Optional;
 
 @Service
 public class empService {
@@ -31,7 +33,8 @@ public class empService {
     public ResponseEntity<EmployeeResponse> insert(EmployeeRequest request) {
         employeemodel emp = usermapper.toEntity(request);
         if (employerepo.existsById(emp.getId())) {
-            return new ResponseEntity<>(HttpStatus.CONFLICT);
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+//            throw new ResponseStatusException(HttpStatus.CONFLICT,"An employee already exists.");
         }
 
         emp.setJoined(LocalDateTime.now());
@@ -40,26 +43,30 @@ public class empService {
         return new ResponseEntity<>(usermapper.toResponse(emp), HttpStatus.OK);
     }
 
-    public ResponseEntity<List<EmployeeResponse>> readAll() {
-        List<employeemodel> models = employerepo.findAll();
-        List<EmployeeResponse> responses = usermapper.toResponseList(models);
-        return new ResponseEntity<>(responses, HttpStatus.OK);
+    public Page<EmployeeResponse> readAll(int page, int size, String sortBy, String sortDir) {
+
+        Sort sort = null;
+        if( sortDir.equalsIgnoreCase(Sort.Direction.DESC.name())) {
+                   sort = Sort.by(sortBy).descending();
+        }else {
+                   sort = Sort.by(sortBy).ascending();
+        }
+
+
+        Pageable pageable = PageRequest.of(page,size,sort);
+        Page<employeemodel> models = employerepo.findAll(pageable);
+        Page<EmployeeResponse> responses = models.map(usermapper::toResponse);
+        return responses;
     }
 
     public String delete(int id) {
-        try {
-            Optional<employeemodel> employee = employerepo.findById(id);
-            if (employee.isEmpty()) {
-                throw new RuntimeException("Employee with ID " + id + " not found");
-            }
+        employeemodel employee = employerepo.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Employee with ID not found"
+                ));
 
-            employerepo.deleteById(id);
-            return "Employee with ID " + id + " was successfully deleted.";
-
-        } catch (RuntimeException e) {
-            System.out.println("exception pidcheee,illatha id delete cheyan patullaa!!");
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage(), e);
-        }
+        employerepo.delete(employee);
+        return "Employee with ID " + id + " was successfully deleted.";
     }
 
     public ResponseEntity<EmployeeResponse> updateEmployee(EmployeeRequest request, Integer id) {
