@@ -47,5 +47,6 @@ public class employeecontroller {
     public ResponseEntity<EmployeeResponse> update(@Valid @RequestBody EmployeeRequest request, @PathVariable Integer id) {
         return empService.updateEmployee(request, id);
     }
+
 }
 
