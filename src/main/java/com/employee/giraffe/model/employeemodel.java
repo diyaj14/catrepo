@@ -14,10 +14,10 @@ public class employeemodel {
     private Integer id;
     private String name;
     private String domain;
-    private int experience;
+    private long experience;
     private LocalDateTime dob;
     private LocalDateTime joined;
-    private int salary;
+    private long salary;
 
 
 }

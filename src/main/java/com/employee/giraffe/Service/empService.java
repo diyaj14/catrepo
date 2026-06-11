@@ -1,7 +1,9 @@
 package com.employee.giraffe.Service;
-
+import java.time.Clock;
+import com.employee.giraffe.dto.ApiResponse;
 import com.employee.giraffe.dto.EmployeeRequest;
 import com.employee.giraffe.dto.EmployeeResponse;
+import com.employee.giraffe.dto.PaginationMetadata;
 import com.employee.giraffe.mapper.Usermapper;
 import com.employee.giraffe.model.employeemodel;
 import com.employee.giraffe.repo.employerepo;
@@ -15,7 +17,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import org.springframework.data.domain.Pageable;
+
+import java.time.Duration;
 import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.List;
 
 @Service
 public class empService {
@@ -23,30 +29,37 @@ public class empService {
     private employerepo employerepo;
     @Autowired
     private Usermapper usermapper;
-
-    public EmployeeResponse readEmpId(int id) {
-        return employerepo.findById(id)
+    @Autowired
+    private Clock clock;
+    public ApiResponse<EmployeeResponse> readEmpId(int id) {
+        EmployeeResponse employee= employerepo.findById(id)
                 .map(usermapper::toResponse)
                 .orElse(null);
+        if (employee==null){
+              return new ApiResponse<>("failed","No employee found",null,null);
+        }
+        return new ApiResponse<>("success","Employee retrieved",employee,null);
     }
 
-    public ResponseEntity<EmployeeResponse> insert(EmployeeRequest request) {
+    public ApiResponse<EmployeeResponse> insert(EmployeeRequest request) {
         employeemodel emp = usermapper.toEntity(request);
         if (employerepo.existsById(emp.getId())) {
-            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
-//            throw new ResponseStatusException(HttpStatus.CONFLICT,"An employee already exists.");
+            return new ApiResponse<>("failed", "employee with this id already exsists", null, null);
         }
 
-        emp.setJoined(LocalDateTime.now());
-        emp.setSalary(calcSalary(emp.getExperience()));
+        emp.setExperience(calcSalary(request.getJoined()).get("experience"));
+        emp.setSalary(calcSalary(request.getJoined()).get("salary"));
         emp = employerepo.save(emp);
-        return new ResponseEntity<>(usermapper.toResponse(emp), HttpStatus.OK);
+        EmployeeResponse dto=usermapper.toResponse(emp);
+
+
+        return new ApiResponse<>("sucess","inserted employee sucessfully",dto,null);
     }
 
-    public Page<EmployeeResponse> readAll(int page, int size, String sortBy, String sortDir) {
+    public ResponseEntity<ApiResponse<List<EmployeeResponse>>> readAll(int page, int size, String sortBy, String sortDir) {
 
         Sort sort = null;
-        if( sortDir.equalsIgnoreCase(Sort.Direction.DESC.name())) {
+        if(sortDir.equalsIgnoreCase(Sort.Direction.DESC.name())) {
                    sort = Sort.by(sortBy).descending();
         }else {
                    sort = Sort.by(sortBy).ascending();
@@ -55,41 +68,58 @@ public class empService {
 
         Pageable pageable = PageRequest.of(page,size,sort);
         Page<employeemodel> models = employerepo.findAll(pageable);
-        Page<EmployeeResponse> responses = models.map(usermapper::toResponse);
-        return responses;
+        List<EmployeeResponse> dto=models.map(usermapper::toResponse).getContent();
+        PaginationMetadata metadata = new PaginationMetadata(
+                models.getNumber(),
+                models.getSize(),
+                models.getTotalElements(),
+                models.getTotalPages(),
+                models.isFirst(),
+                models.isLast()
+        );
+        ApiResponse<List<EmployeeResponse>> responses = new ApiResponse<>("success","User retieved",dto,metadata);
+        return ResponseEntity.ok(responses);
     }
 
-    public String delete(int id) {
+    public ApiResponse<EmployeeResponse> delete(int id) {
         employeemodel employee = employerepo.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Employee with ID not found"
                 ));
+        EmployeeResponse emp=usermapper.toResponse(employee);
 
         employerepo.delete(employee);
-        return "Employee with ID " + id + " was successfully deleted.";
+        return new ApiResponse<>("success","Emplpoyee deleted succesfully",emp, null);
     }
 
-    public ResponseEntity<EmployeeResponse> updateEmployee(EmployeeRequest request, Integer id) {
+    public ApiResponse<EmployeeResponse> updateEmployee(EmployeeRequest request, Integer id) {
         employeemodel emp = employerepo.findById(id).orElse(null);
+        EmployeeResponse employee=usermapper.toResponse(emp);
 
-            if (emp == null) {
-                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        if (emp == null) {
+                return new ApiResponse<>("failed","no emplopyee exsists",employee,null);
             }
 
-                emp.setDomain(request.getDomain());
-
-
+        emp.setDomain(request.getDomain());
                 emp.setName(request.getName());
+                emp.setExperience(calcSalary(request.getJoined()).get("experience"));
+                emp.setSalary(calcSalary(request.getJoined()).get("salary"));
 
-
-                emp.setExperience(request.getExperience());
-                emp.setSalary(calcSalary(request.getExperience()));
 
         employerepo.save(emp);
-        return new ResponseEntity<>(usermapper.toResponse(emp), HttpStatus.OK);
+        EmployeeResponse empy=usermapper.toResponse(emp);
+
+        return new ApiResponse<>("sucess","Updated",empy,null);
     }
 
-    private int calcSalary(int experience) {
-        return experience == 0 ? 10000 : experience * 10000;
+        HashMap<String,Long> calcSalary(LocalDateTime joinTime) {
+        Duration totalTime = Duration.between(joinTime, LocalDateTime.now(clock));
+        long days = totalTime.toDays();
+//       emp.setSalary((int)days*1000);
+            HashMap<String,Long> hash=new HashMap<>();
+            hash.put("salary",days*1000);
+            hash.put("experience",days/365);
+        return hash;
     }
+
 }
