@@ -121,5 +121,10 @@ public class empService {
             hash.put("experience",days/365);
         return hash;
     }
+    public static ApiResponse<?> welcome(String name){
+
+        return new ApiResponse<>("success","Wishing you a great journey ", "Welcome " + name,null);
+
+    }
 
 }

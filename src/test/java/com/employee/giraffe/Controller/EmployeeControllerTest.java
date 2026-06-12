@@ -1,4 +1,5 @@
 package com.employee.giraffe.Controller;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -9,6 +10,8 @@ import java.util.Arrays;
 import org.junit.jupiter.api.BeforeEach;
 import com.employee.giraffe.controller.employeecontroller;
 import com.employee.giraffe.dto.EmployeeResponse;
+import org.mockito.MockedStatic;
+import org.mockito.Mockito;
 import org.springframework.http.ResponseEntity;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.junit.jupiter.api.Test;
@@ -124,6 +127,18 @@ public class EmployeeControllerTest {
                 .andExpect(jsonPath("$.status").value("success"))
                 .andExpect(jsonPath("$.message").value("User retieved"));
 
+    }
+
+    @Test
+    void welcome_shouldReturnMockedResponse() {
+        try (MockedStatic<empService> mockedService = Mockito.mockStatic(empService.class)) {
+            ApiResponse<?> mockResponse = new ApiResponse<>("success", "Mocked message", "Mocked Welcome!", null);
+            mockedService.when(() -> empService.welcome("Bob")).thenReturn(mockResponse);
+            ApiResponse<?> result = empService.welcome("Bob");
+
+            assertEquals("Mocked message", result.getMessage());
+            assertEquals("Mocked Welcome!", result.getData());
+        }
     }
 
     }

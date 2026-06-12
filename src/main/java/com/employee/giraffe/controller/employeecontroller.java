@@ -47,5 +47,9 @@ public class employeecontroller {
     public ApiResponse<EmployeeResponse> update(@Valid @RequestBody EmployeeRequest request, @PathVariable Integer id) {
         return empService.updateEmployee(request, id);
     }
+    @GetMapping("/welcome/{name}")
+    public ApiResponse<?> welcome(@PathVariable String name){
+        return empService.welcome(name);
+    }
 }
 
