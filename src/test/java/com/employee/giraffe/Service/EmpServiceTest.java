@@ -1,10 +1,9 @@
 package com.employee.giraffe.Service;
-import static com.employee.giraffe.Service.empService.welcome;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.jupiter.api.Test;
+import com.employee.giraffe.mapper.UserMapper;
 import org.mockito.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -13,7 +12,7 @@ import com.employee.giraffe.dto.EmployeeRequest;
 import com.employee.giraffe.dto.EmployeeResponse;
 import com.employee.giraffe.dto.ApiResponse;
 import com.employee.giraffe.mapper.Usermapper;
-import com.employee.giraffe.repo.employerepo;
+import com.employee.giraffe.repo.EmployeRepo;
 //import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import java.time.Clock;
@@ -27,13 +26,13 @@ import org.mockito.junit.jupiter.MockitoExtension;
 @ExtendWith(MockitoExtension.class)
 public class EmpServiceTest {
     @Mock
-    private employerepo employerepo;
+    private EmployeRepo employerepo;
     @Mock
-    private Usermapper usermapper;
+    private UserMapper usermapper;
     @Mock
     private Clock clock;
     @InjectMocks
-    private empService empService;
+    private EmpService empService;
     //give time(by freezing time)
     private void setFixedClock(String fixedDateTime){
         LocalDateTime fixed=LocalDateTime.parse(fixedDateTime);

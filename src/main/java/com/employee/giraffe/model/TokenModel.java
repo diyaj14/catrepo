@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @Data
 @Entity
 @Table(name="tokenmodel")
-public class tokenmodel {
+public class TokenModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     int id;

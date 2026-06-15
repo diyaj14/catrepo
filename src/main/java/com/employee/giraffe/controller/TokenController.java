@@ -1,16 +1,16 @@
 package com.employee.giraffe.controller;
 
-import com.employee.giraffe.Service.tokenservice;
+import com.employee.giraffe.Service.TokenService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-public class tokenController {
+public class TokenController {
 
     @Autowired
-    private tokenservice tokenservice;
+    private TokenService tokenservice;
 
     @PostMapping("/auth/token")
     public ResponseEntity<?> generateToken() {

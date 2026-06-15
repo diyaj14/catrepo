@@ -1,6 +1,6 @@
 package com.employee.giraffe.config;
 
-import com.employee.giraffe.Service.tokenservice;
+import com.employee.giraffe.Service.TokenService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -18,7 +18,7 @@ import java.io.IOException;
 public class TokenFilter extends OncePerRequestFilter {
 
     @Autowired
-    private tokenservice tokenService;
+    private TokenService tokenService;
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {

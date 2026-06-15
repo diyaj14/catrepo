@@ -1,7 +1,7 @@
 package com.employee.giraffe.Service;
 
-import com.employee.giraffe.model.tokenmodel;
-import com.employee.giraffe.repo.tokenrepo;
+import com.employee.giraffe.model.TokenModel;
+import com.employee.giraffe.repo.TokenRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
@@ -12,10 +12,10 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Service
-public class tokenservice {
+public class TokenService {
 
     @Autowired
-    private tokenrepo tokenrepo;
+    private TokenRepo tokenrepo;
 
 
     //get expiry time from application.propereties
@@ -26,7 +26,7 @@ public class tokenservice {
     //uuid token logic
     public ResponseEntity<?> generatetoken() {
         String token = UUID.randomUUID().toString();
-        tokenmodel entity = new tokenmodel();
+        TokenModel entity = new TokenModel();
         entity.setToken(token);
         entity.setCreatedAt(LocalDateTime.now());
         entity.setExpiresAt(LocalDateTime.now().plusMinutes(tokenTtlMs / 60000));
@@ -36,7 +36,7 @@ public class tokenservice {
 
     //validate against expiration
     public boolean isTokenValid(String token) {
-         tokenmodel Token=tokenrepo.findByToken(token).orElse(null);
+         TokenModel Token=tokenrepo.findByToken(token).orElse(null);
 
         if (Token==null)
                 return false;

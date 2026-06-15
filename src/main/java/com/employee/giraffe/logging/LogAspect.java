@@ -1,4 +1,4 @@
-package com.employee.giraffe.Logging;
+package com.employee.giraffe.logging;
 
 import org.aspectj.lang.JoinPoint;
 
@@ -14,8 +14,8 @@ import org.springframework.stereotype.Component;
 
 @Aspect
 @Component
-public class logAspect {
-    public static final Logger LOGGER= LoggerFactory.getLogger(logAspect.class);
+public class LogAspect {
+    public static final Logger LOGGER= LoggerFactory.getLogger(LogAspect.class);
 
     @Before("execution(* com.employee.giraffe.Service.empService.insert*(..)) || execution(* com.employee.giraffe.Service.empService.read*(..)) || execution(* com.employee.giraffe.Service.empService.update*(..))")
     public void logMethod1Call(JoinPoint jp){

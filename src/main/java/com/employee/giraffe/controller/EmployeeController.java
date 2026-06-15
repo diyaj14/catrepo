@@ -1,12 +1,11 @@
 package com.employee.giraffe.controller;
 
 
-import com.employee.giraffe.Service.empService;
+import com.employee.giraffe.Service.EmpService;
 import com.employee.giraffe.dto.ApiResponse;
 import com.employee.giraffe.dto.EmployeeRequest;
 import com.employee.giraffe.dto.EmployeeResponse;
 import jakarta.validation.Valid;
-import org.springframework.data.domain.Page;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -16,10 +15,10 @@ import java.util.List;
 
 
 @RestController
-public class employeecontroller {
+public class EmployeeController {
 
     @Autowired
-    private empService empService;
+    private EmpService empService;
 
     @PostMapping("/insert")
     public ApiResponse<EmployeeResponse> insert(@Valid @RequestBody EmployeeRequest request) {

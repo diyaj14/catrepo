@@ -4,9 +4,10 @@ import com.employee.giraffe.dto.ApiResponse;
 import com.employee.giraffe.dto.EmployeeRequest;
 import com.employee.giraffe.dto.EmployeeResponse;
 import com.employee.giraffe.dto.PaginationMetadata;
-import com.employee.giraffe.mapper.Usermapper;
+import com.employee.giraffe.mapper.UserMapper;
+import com.employee.giraffe.mapper.UserMapper   ;
 import com.employee.giraffe.model.employeemodel;
-import com.employee.giraffe.repo.employerepo;
+import com.employee.giraffe.repo.EmployeRepo;
 import org.springframework.data.domain.Page;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
@@ -24,11 +25,11 @@ import java.util.HashMap;
 import java.util.List;
 
 @Service
-public class empService {
+public class EmpService {
     @Autowired
-    private employerepo employerepo;
+    private EmployeRepo employerepo;
     @Autowired
-    private Usermapper usermapper;
+    private UserMapper usermapper;
     @Autowired
     private Clock clock;
     public ApiResponse<EmployeeResponse> readEmpId(int id) {

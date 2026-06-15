@@ -9,7 +9,7 @@ import org.mapstruct.Mapping;
 import java.util.List;
 
 @Mapper(componentModel="spring")
-public interface Usermapper {
+public interface UserMapper {
 
 
     employeemodel toEntity(EmployeeRequest request);

@@ -1,10 +1,8 @@
-package com.employee.giraffe.Logging;
+package com.employee.giraffe.logging;
 
-import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
-import org.aspectj.lang.annotation.Before;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
@@ -13,8 +11,8 @@ import org.slf4j.Logger;
 
 @Aspect
 @Component
-public class performanceAspect {
-    public static final Logger LOGGER = LoggerFactory.getLogger(performanceAspect.class);
+public class PerformanceAspect {
+    public static final Logger LOGGER = LoggerFactory.getLogger(PerformanceAspect.class);
     @Around("execution(* com.employee.giraffe.Service.empService.insert*(..)) || execution(* com.employee.giraffe.Service.empService.read*(..)) || execution(* com.employee.giraffe.Service.empService.update*(..))")
     public Object logMethod1Call(ProceedingJoinPoint jp){
         Object obj = null;
