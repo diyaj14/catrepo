@@ -3,8 +3,8 @@ server.port=
 
 # PostgreSQL Datasource Configuration
 spring.datasource.url=jdbc:postgresql://localhost:5432/employee
-spring.datasource.username=
-spring.datasource.password=
+spring.datasource.username=postgres
+spring.datasource.password=meowdj@32
 spring.datasource.driver-class-name=org.postgresql.Driver
 
 # Token validity duration (e.g., 900000 ms = 15 minutes)
