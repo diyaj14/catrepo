@@ -9,7 +9,7 @@ import java.time.Clock;
 @SpringBootApplication
 
 
-public class GiraffeApplication {
+public class CatApplication {
 	@Bean
 	public Clock clock(){
 		return Clock.systemDefaultZone();
@@ -17,7 +17,7 @@ public class GiraffeApplication {
 
 	public static void main(String[] args) {
 
-		SpringApplication.run(GiraffeApplication.class, args);
+		SpringApplication.run(CatApplication.class, args);
 
 	}
 

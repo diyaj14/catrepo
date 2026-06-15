@@ -1,0 +1,21 @@
+# Server Port
+server.port=
+
+# PostgreSQL Datasource Configuration
+spring.datasource.url=jdbc:postgresql://localhost:5432/employee
+spring.datasource.username=
+spring.datasource.password=
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# Token validity duration (e.g., 900000 ms = 15 minutes)
+app.security.token-ttl-ms=90000
+
+# JPA / Hibernate Configuration
+spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# Remove or set to false for PostgreSQL to avoid re-running scripts on every start
+spring.jpa.defer-datasource-initialization=false
+spring.sql.init.mode=never
