@@ -1,11 +1,15 @@
 package com.employee.giraffe.dto;
 
 import jakarta.validation.constraints.*;
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class EmployeeRequest {
 
     @Min(value=1,message= "Id cant be blank you fish!")
@@ -17,9 +21,6 @@ public class EmployeeRequest {
     @NotBlank(message = "Domain name cannot be blank")
     private String domain;
 
-    @NotNull(message = "U have entered a null value")
-    @PositiveOrZero(message = "How in the fish are u even in the industry!")
-    private Integer experience;
 
     @Past(message = "Date of birth must be a date in the past")
     @NotNull(message = "Employee dob cannot be blank")
