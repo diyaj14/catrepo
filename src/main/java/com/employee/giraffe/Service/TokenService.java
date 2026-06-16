@@ -15,7 +15,7 @@ import java.util.UUID;
 public class TokenService {
 
     @Autowired
-    private TokenRepo tokenrepo;
+    private TokenRepo tokenRepo;
 
 
     //get expiry time from application.propereties
@@ -30,13 +30,13 @@ public class TokenService {
         entity.setToken(token);
         entity.setCreatedAt(LocalDateTime.now());
         entity.setExpiresAt(LocalDateTime.now().plusMinutes(tokenTtlMs / 60000));
-        tokenrepo.save(entity);
+        tokenRepo.save(entity);
         return new ResponseEntity<>(token, HttpStatus.OK);
     }
 
     //validate against expiration
     public boolean isTokenValid(String token) {
-         TokenModel Token=tokenrepo.findByToken(token).orElse(null);
+         TokenModel Token=tokenRepo.findByToken(token).orElse(null);
 
         if (Token==null)
                 return false;
