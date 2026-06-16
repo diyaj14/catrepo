@@ -10,7 +10,6 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
-
 import java.util.Collections;
 import java.io.IOException;
 
@@ -22,7 +21,7 @@ public class TokenFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        return request.getRequestURI().equals("/auth/token");
+        return request.getRequestURI().equals("/auth/token") || request.getRequestURI().equals("/auth/signup");
     }
 
     @Override
