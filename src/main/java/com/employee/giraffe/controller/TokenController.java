@@ -3,6 +3,7 @@ package com.employee.giraffe.controller;
 import com.employee.giraffe.Service.AuthService;
 import com.employee.giraffe.Service.TokenService;
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,19 +14,16 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.Map;
 
 @RestController
+@RequiredArgsConstructor
 public class TokenController {
 
-    @Autowired
-    private TokenService tokenservice;
-
-    @Autowired
-    private AuthService authService;
+    private final TokenService tokenservice;
+    private final AuthService authService;
 
     @PostMapping("/auth/token")
     public ResponseEntity<String> generateToken() {
         return tokenservice.generatetoken();
     }
-
     @PostMapping("/auth/google")
     public ResponseEntity<String> googleSignIn(@RequestBody Map<String, String> request) {
         String idToken = request.get("idToken");
@@ -34,7 +32,6 @@ public class TokenController {
         }
         return authService.authenticateWithGoogle(idToken);
     }
-
     @GetMapping("/home")
     public ResponseEntity<String> home(HttpServletRequest request) {
         String token = (String) request.getSession().getAttribute("AUTH_TOKEN");

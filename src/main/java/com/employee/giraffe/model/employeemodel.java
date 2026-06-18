@@ -18,6 +18,4 @@ public class employeemodel {
     private LocalDateTime dob;
     private LocalDateTime joined;
     private long salary;
-
-
 }

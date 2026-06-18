@@ -24,7 +24,6 @@ public class PerformanceAspect {
         }
         long end=System.currentTimeMillis();
         LOGGER.info("Time taken: " + (start-end) + "ms");
-
    return obj;
     }
 }

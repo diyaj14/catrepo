@@ -15,7 +15,6 @@ public class TokenModel {
     String token;
     LocalDateTime createdAt;
     LocalDateTime expiresAt;
-
     @ManyToOne
     @JoinColumn(name = "user_id")
     private UserModel user;

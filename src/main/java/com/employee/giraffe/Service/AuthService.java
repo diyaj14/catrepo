@@ -44,10 +44,8 @@ public class AuthService {
             newUser.setPassword("");
             return userRepo.save(newUser);
         });
-
         String token = tokenService.generateTokenForUser(user);
         return ResponseEntity.ok(token);
     }
-
 }
 

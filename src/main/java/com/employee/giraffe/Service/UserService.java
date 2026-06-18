@@ -10,7 +10,6 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class UserService {
-
     @Autowired UserRepo userRepo;
     public final UserModel findUser(String username) throws UsernameNotFoundException{
         return userRepo.findByUsername(username)

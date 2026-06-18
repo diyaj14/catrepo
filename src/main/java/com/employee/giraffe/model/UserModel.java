@@ -16,5 +16,4 @@ public class UserModel {
     private String password;
     @Column(unique=true)
     private String email;
-
 }

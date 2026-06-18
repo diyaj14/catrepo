@@ -59,15 +59,12 @@ public class EmpService {
     }
 
     public ResponseEntity<ApiResponse<List<EmployeeResponse>>> readAll(int page, int size, String sortBy, String sortDir) {
-
         Sort sort = null;
         if(sortDir.equalsIgnoreCase(Sort.Direction.DESC.name())) {
                    sort = Sort.by(sortBy).descending();
         }else {
                    sort = Sort.by(sortBy).ascending();
         }
-
-
         Pageable pageable = PageRequest.of(page,size,sort);
         Page<employeemodel> models = employeeRepo.findAll(pageable);
         List<EmployeeResponse> dto=models.map(usermapper::toResponse).getContent();
@@ -93,7 +90,6 @@ public class EmpService {
         employeeRepo.delete(employee);
         return new ApiResponse<>("success","Emplpoyee deleted succesfully",emp, null);
     }
-
     public ApiResponse<EmployeeResponse> updateEmployee(EmployeeRequest request, Integer id) {
         employeemodel emp = employeeRepo.findById(id).orElse(null);
         EmployeeResponse employee=usermapper.toResponse(emp);
@@ -106,14 +102,11 @@ public class EmpService {
                 emp.setName(request.getName());
                 emp.setExperience(calcSalary(request.getJoined()).get("experience"));
                 emp.setSalary(calcSalary(request.getJoined()).get("salary"));
-
-
         employeeRepo.save(emp);
         EmployeeResponse empy=usermapper.toResponse(emp);
 
         return new ApiResponse<>("sucess","Updated",empy,null);
     }
-
         HashMap<String,Long> calcSalary(LocalDateTime joinTime) {
         Duration totalTime = Duration.between(joinTime, LocalDateTime.now(clock));
         long days = totalTime.toDays();
@@ -124,9 +117,7 @@ public class EmpService {
         return hash;
     }
     public static ApiResponse<?> welcome(String name){
-
         return new ApiResponse<>("success","Wishing you a great journey ", "Welcome " + name,null);
-
     }
 
 }

@@ -21,7 +21,6 @@ public class EmployeeRequest {
     @NotBlank(message = "Domain name cannot be blank")
     private String domain;
 
-
     @Past(message = "Date of birth must be a date in the past")
     @NotNull(message = "Employee dob cannot be blank")
     private LocalDateTime dob;

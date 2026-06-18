@@ -43,7 +43,6 @@ public class TokenService {
     //validate against expiration
     public boolean isTokenValid(String reqToken) {
          TokenModel token=tokenRepo.findByToken(reqToken).orElse(null);
-
         if (token==null)
                 return false;
         if (token.getExpiresAt().isAfter(LocalDateTime.now()))

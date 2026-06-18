@@ -28,7 +28,6 @@ public class EmployeeController {
     public ApiResponse<EmployeeResponse> insert(@Valid @RequestBody EmployeeRequest request) {
         return empService.insert(request);
     }
-
     @GetMapping("/read/{id}")
     public ApiResponse<EmployeeResponse> readEmpById(@PathVariable Integer id) {
         return empService.readEmpId(id);

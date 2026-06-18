@@ -10,12 +10,8 @@ import java.util.List;
 
 @Mapper(componentModel="spring")
 public interface UserMapper {
-
-
     employeemodel toEntity(EmployeeRequest request);
-
     EmployeeResponse toResponse(employeemodel entity);
-
     List<EmployeeResponse> toResponseList(List<employeemodel> entities);
 
 }

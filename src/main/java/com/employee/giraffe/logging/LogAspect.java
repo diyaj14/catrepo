@@ -21,7 +21,6 @@ public class LogAspect {
     public void logMethod1Call(JoinPoint jp){
         LOGGER.info("EXECUTING METHOD " + jp.getSignature().getName());
     }
-
     @After("execution(* com.employee.giraffe.Service.empService.insert*(..)) || execution(* com.employee.giraffe.Service.empService.read*(..)) || execution(* com.employee.giraffe.Service.empService.update*(..))")
     public void logmethodexecute(JoinPoint jp) {
         LOGGER.info("EXECUTED METHOD " + jp.getSignature().getName());
