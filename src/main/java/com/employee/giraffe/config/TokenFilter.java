@@ -6,7 +6,6 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
@@ -24,11 +23,9 @@ public class TokenFilter extends OncePerRequestFilter {
         String uri = request.getRequestURI();
         return uri.equals("/auth/token") || uri.equals("/auth/signup") || uri.equals("/auth/google") || uri.equals("/home") || uri.startsWith("/oauth2/") || uri.startsWith("/login/");
     }
-
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         String header = request.getHeader("Authorization");
-
         if (header != null && header.startsWith("Bearer ")) {
             String token = header.substring(7);
             if (tokenService.isTokenValid(token)) {

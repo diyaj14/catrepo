@@ -4,19 +4,15 @@ import com.employee.giraffe.model.TokenModel;
 import com.employee.giraffe.model.UserModel;
 import com.employee.giraffe.repo.TokenRepo;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-
 import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
 public class TokenService {
-
 
     private final TokenRepo tokenRepo;
     //get expiry time from application.propereties

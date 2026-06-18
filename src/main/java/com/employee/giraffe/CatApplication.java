@@ -7,8 +7,6 @@ import org.springframework.context.annotation.Bean;
 import java.time.Clock;
 
 @SpringBootApplication
-
-
 public class CatApplication {
 	@Bean
 	public Clock clock(){

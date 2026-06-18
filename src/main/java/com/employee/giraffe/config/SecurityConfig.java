@@ -1,9 +1,9 @@
 package com.employee.giraffe.config;
+
 import com.employee.giraffe.Service.TokenService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.*;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
@@ -19,7 +19,6 @@ import org.springframework.security.oauth2.client.userinfo.DefaultOAuth2UserServ
 import org.springframework.security.oauth2.client.userinfo.OAuth2UserRequest;
 import com.employee.giraffe.model.UserModel;
 import com.employee.giraffe.repo.UserRepo;
-import jakarta.servlet.ServletException;
 import org.springframework.security.oauth2.client.userinfo.OAuth2UserService;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.security.core.Authentication;
@@ -30,6 +29,7 @@ import java.util.Map;
 @EnableWebSecurity
 @RequiredArgsConstructor
 public class SecurityConfig {
+
     private final TokenFilter tokenfilter;
     private final TokenService tokenService;
     private final UserRepo userRepo;
@@ -81,7 +81,6 @@ public class SecurityConfig {
                 return userRepo.save(newUser);
             });
             String token = tokenService.generateTokenForUser(user);
-
             request.getSession().setAttribute("AUTH_TOKEN", token);
             response.sendRedirect("/home?token=" + token);
         };

@@ -1,6 +1,5 @@
 package com.employee.giraffe.controller;
 
-
 import com.employee.giraffe.Service.AuthService;
 import com.employee.giraffe.Service.EmpService;
 import com.employee.giraffe.dto.ApiResponse;
@@ -8,19 +7,14 @@ import com.employee.giraffe.dto.AuthRequest;
 import com.employee.giraffe.dto.EmployeeRequest;
 import com.employee.giraffe.dto.EmployeeResponse;
 import jakarta.validation.Valid;
-
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
-
 
 @RestController
 @RequiredArgsConstructor
 public class EmployeeController {
-
     private final EmpService empService;
     private final AuthService authService;
 
@@ -28,6 +22,7 @@ public class EmployeeController {
     public ApiResponse<EmployeeResponse> insert(@Valid @RequestBody EmployeeRequest request) {
         return empService.insert(request);
     }
+
     @GetMapping("/read/{id}")
     public ApiResponse<EmployeeResponse> readEmpById(@PathVariable Integer id) {
         return empService.readEmpId(id);
@@ -49,6 +44,7 @@ public class EmployeeController {
     public ApiResponse<EmployeeResponse> update(@Valid @RequestBody EmployeeRequest request, @PathVariable Integer id) {
         return empService.updateEmployee(request, id);
     }
+
     @GetMapping("/welcome/{name}")
     public ApiResponse<?> welcome(@PathVariable String name){
         return empService.welcome(name);
@@ -58,8 +54,4 @@ public class EmployeeController {
     public ResponseEntity<String> signup(@RequestBody AuthRequest authRequest){
         return authService.register(authRequest);
     }
-
-
-
 }
-

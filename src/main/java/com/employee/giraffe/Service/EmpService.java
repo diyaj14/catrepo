@@ -1,4 +1,5 @@
 package com.employee.giraffe.Service;
+
 import java.time.Clock;
 import com.employee.giraffe.dto.ApiResponse;
 import com.employee.giraffe.dto.EmployeeRequest;
@@ -7,8 +8,8 @@ import com.employee.giraffe.dto.PaginationMetadata;
 import com.employee.giraffe.mapper.UserMapper;
 import com.employee.giraffe.model.employeemodel;
 import com.employee.giraffe.repo.EmployeeRepo;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
@@ -22,13 +23,13 @@ import java.util.HashMap;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class EmpService {
-    @Autowired
-    private EmployeeRepo employeeRepo;
-    @Autowired
-    private UserMapper usermapper;
-    @Autowired
+
+    private final EmployeeRepo employeeRepo;
+    private final UserMapper usermapper;
     private Clock clock;
+
     public ApiResponse<EmployeeResponse> readEmpId(int id) {
         EmployeeResponse employee= employeeRepo.findById(id)
                 .map(usermapper::toResponse)
@@ -44,13 +45,10 @@ public class EmpService {
         if (employeeRepo.existsById(emp.getId())) {
             return new ApiResponse<>("failed", "employee with this id already exsists", null, null);
         }
-
         emp.setExperience(calcSalary(request.getJoined()).get("experience"));
         emp.setSalary(calcSalary(request.getJoined()).get("salary"));
         emp = employeeRepo.save(emp);
         EmployeeResponse dto=usermapper.toResponse(emp);
-
-
         return new ApiResponse<>("sucess","inserted employee sucessfully",dto,null);
     }
 
@@ -82,14 +80,13 @@ public class EmpService {
                         HttpStatus.NOT_FOUND, "Employee with ID not found"
                 ));
         EmployeeResponse emp=usermapper.toResponse(employee);
-
         employeeRepo.delete(employee);
         return new ApiResponse<>("success","Emplpoyee deleted succesfully",emp, null);
     }
+
     public ApiResponse<EmployeeResponse> updateEmployee(EmployeeRequest request, Integer id) {
         employeemodel emp = employeeRepo.findById(id).orElse(null);
         EmployeeResponse employee=usermapper.toResponse(emp);
-
         if (emp == null) {
                 return new ApiResponse<>("failed","no emplopyee exsists",employee,null);
             }
@@ -112,8 +109,8 @@ public class EmpService {
             hash.put("experience",days/365);
         return hash;
     }
+
     public static ApiResponse<?> welcome(String name){
         return new ApiResponse<>("success","Wishing you a great journey ", "Welcome " + name,null);
     }
-
 }
