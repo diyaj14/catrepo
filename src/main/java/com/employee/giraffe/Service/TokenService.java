@@ -3,6 +3,7 @@ package com.employee.giraffe.Service;
 import com.employee.giraffe.model.TokenModel;
 import com.employee.giraffe.model.UserModel;
 import com.employee.giraffe.repo.TokenRepo;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
@@ -13,10 +14,11 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 public class TokenService {
 
-    @Autowired
-    private TokenRepo tokenRepo;
+
+    private final TokenRepo tokenRepo;
     //get expiry time from application.propereties
     @Value("${app.security.token-ttl-ms}")
     private long tokenTtlMs;

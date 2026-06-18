@@ -5,9 +5,7 @@ import com.employee.giraffe.dto.EmployeeRequest;
 import com.employee.giraffe.dto.EmployeeResponse;
 import com.employee.giraffe.dto.PaginationMetadata;
 import com.employee.giraffe.mapper.UserMapper;
-import com.employee.giraffe.mapper.UserMapper   ;
 import com.employee.giraffe.model.employeemodel;
-import com.employee.giraffe.repo.EmployeeRepo;
 import com.employee.giraffe.repo.EmployeeRepo;
 import org.springframework.data.domain.Page;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,9 +15,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
-
 import org.springframework.data.domain.Pageable;
-
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.HashMap;

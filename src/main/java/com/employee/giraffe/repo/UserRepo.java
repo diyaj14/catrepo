@@ -1,6 +1,5 @@
 package com.employee.giraffe.repo;
 import com.employee.giraffe.model.UserModel;
-import jakarta.persistence.Id;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Optional;
 

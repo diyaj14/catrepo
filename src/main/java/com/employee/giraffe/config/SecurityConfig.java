@@ -2,6 +2,7 @@ package com.employee.giraffe.config;
 import com.employee.giraffe.Service.TokenService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.*;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -27,16 +28,11 @@ import java.util.Map;
 
 @Configuration
 @EnableWebSecurity
+@RequiredArgsConstructor
 public class SecurityConfig {
-
-    @Autowired
-    private TokenFilter tokenfilter;
-
-    @Autowired
-    private TokenService tokenService;
-
-    @Autowired
-    private UserRepo userRepo;
+    private final TokenFilter tokenfilter;
+    private final TokenService tokenService;
+    private final UserRepo userRepo;
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -57,24 +53,19 @@ public class SecurityConfig {
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
-
     }
-
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
         return config.getAuthenticationManager();
     }
-
     @Bean
     public RestTemplate restTemplate() {
         return new RestTemplate();
     }
-
     @Bean
     public OAuth2UserService<OAuth2UserRequest, OAuth2User> oAuth2UserService() {
         return new DefaultOAuth2UserService();
     }
-
     @Bean
     public AuthenticationSuccessHandler authenticationSuccessHandler(TokenService tokenService, UserRepo userRepo) {
         return (HttpServletRequest request, HttpServletResponse response, Authentication authentication) -> {
@@ -94,7 +85,5 @@ public class SecurityConfig {
             request.getSession().setAttribute("AUTH_TOKEN", token);
             response.sendRedirect("/home?token=" + token);
         };
-
-
     }
 }
