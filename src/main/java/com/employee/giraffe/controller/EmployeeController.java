@@ -8,8 +8,13 @@ import com.employee.giraffe.dto.EmployeeRequest;
 import com.employee.giraffe.dto.EmployeeResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.apache.tomcat.util.net.openssl.ciphers.Authentication;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.web.bind.annotation.*;
+
+import java.net.Authenticator;
 import java.util.List;
 
 @RestController
@@ -24,7 +29,8 @@ public class EmployeeController {
     }
 
     @GetMapping("/read/{id}")
-    public ApiResponse<EmployeeResponse> readEmpById(@PathVariable Integer id) {
+    public ApiResponse<EmployeeResponse> readEmpById(@PathVariable Integer id, @AuthenticationPrincipal OAuth2User user) {
+        System.out.println(user.getAttributes());
         return empService.readEmpId(id);
     }
 
