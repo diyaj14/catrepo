@@ -1,25 +1,27 @@
 package com.employee.giraffe.controller;
 
-
-import com.employee.giraffe.Service.empService;
+import com.employee.giraffe.Service.AuthService;
+import com.employee.giraffe.Service.EmpService;
 import com.employee.giraffe.dto.ApiResponse;
+import com.employee.giraffe.dto.AuthRequest;
 import com.employee.giraffe.dto.EmployeeRequest;
 import com.employee.giraffe.dto.EmployeeResponse;
 import jakarta.validation.Valid;
-import org.springframework.data.domain.Page;
-
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import org.apache.tomcat.util.net.openssl.ciphers.Authentication;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.web.bind.annotation.*;
 
+import java.net.Authenticator;
 import java.util.List;
 
-
 @RestController
-public class employeecontroller {
-
-    @Autowired
-    private empService empService;
+@RequiredArgsConstructor
+public class EmployeeController {
+    private final EmpService empService;
+    private final AuthService authService;
 
     @PostMapping("/insert")
     public ApiResponse<EmployeeResponse> insert(@Valid @RequestBody EmployeeRequest request) {
@@ -27,7 +29,8 @@ public class employeecontroller {
     }
 
     @GetMapping("/read/{id}")
-    public ApiResponse<EmployeeResponse> readEmpById(@PathVariable Integer id) {
+    public ApiResponse<EmployeeResponse> readEmpById(@PathVariable Integer id, @AuthenticationPrincipal OAuth2User user) {
+        System.out.println(user.getAttributes());
         return empService.readEmpId(id);
     }
 
@@ -47,9 +50,14 @@ public class employeecontroller {
     public ApiResponse<EmployeeResponse> update(@Valid @RequestBody EmployeeRequest request, @PathVariable Integer id) {
         return empService.updateEmployee(request, id);
     }
+
     @GetMapping("/welcome/{name}")
     public ApiResponse<?> welcome(@PathVariable String name){
         return empService.welcome(name);
     }
-}
 
+    @PostMapping("/auth/signup")
+    public ResponseEntity<String> signup(@RequestBody AuthRequest authRequest){
+        return authService.register(authRequest);
+    }
+}

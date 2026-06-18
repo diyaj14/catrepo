@@ -3,26 +3,28 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+import com.employee.giraffe.Service.EmpService;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.employee.giraffe.dto.EmployeeRequest;
 import java.util.Arrays;
 
 import org.junit.jupiter.api.BeforeEach;
-import com.employee.giraffe.controller.employeecontroller;
+import com.employee.giraffe.controller.EmployeeController;
 import com.employee.giraffe.dto.EmployeeResponse;
 import org.mockito.MockedStatic;
 import org.mockito.Mockito;
 import org.springframework.http.ResponseEntity;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.junit.jupiter.api.Test;
-import com.employee.giraffe.exception.global;
+import com.employee.giraffe.exception.Global;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.web.servlet.MockMvc;
 import org.junit.jupiter.api.extension.ExtendWith;
 
-import com.employee.giraffe.Service.empService;
+import com.employee.giraffe.Service.EmpService;
 import com.employee.giraffe.dto.ApiResponse;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.http.MediaType;
@@ -35,9 +37,9 @@ import java.util.List;
 public class EmployeeControllerTest {
 
    @Mock
-   private empService empService;
+   private EmpService empService;
    @InjectMocks
-   private employeecontroller controller;
+   private EmployeeController controller;
 
    private MockMvc mockMvc;
 
@@ -47,7 +49,7 @@ public class EmployeeControllerTest {
     void setup() {
             mockMvc = MockMvcBuilders
             .standaloneSetup(controller)
-            .setControllerAdvice(new global())
+            .setControllerAdvice(new Global())
             .build();
     }
     @Test
@@ -131,10 +133,10 @@ public class EmployeeControllerTest {
 
     @Test
     void welcome_shouldReturnMockedResponse() {
-        try (MockedStatic<empService> mockedService = Mockito.mockStatic(empService.class)) {
+        try (MockedStatic<EmpService> mockedService = Mockito.mockStatic(EmpService.class)) {
             ApiResponse<?> mockResponse = new ApiResponse<>("success", "Mocked message", "Mocked Welcome!", null);
-            mockedService.when(() -> empService.welcome("Bob")).thenReturn(mockResponse);
-            ApiResponse<?> result = empService.welcome("Bob");
+            mockedService.when(() -> EmpService.welcome("Bob")).thenReturn(mockResponse);
+            ApiResponse<?> result = EmpService.welcome("Bob");
 
             assertEquals("Mocked message", result.getMessage());
             assertEquals("Mocked Welcome!", result.getData());

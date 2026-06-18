@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+**/application.properties
+src/main/java/com/employee/giraffe/Service/DepartmentService.java
+src/main/java/com/employee/giraffe/controller/DepartmentController.java

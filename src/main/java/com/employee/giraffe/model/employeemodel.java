@@ -1,9 +1,7 @@
 package com.employee.giraffe.model;
 
-
 import jakarta.persistence.*;
 import lombok.Data;
-
 import java.time.LocalDateTime;
 
 @Entity
@@ -18,6 +16,4 @@ public class employeemodel {
     private LocalDateTime dob;
     private LocalDateTime joined;
     private long salary;
-
-
 }
