@@ -27,7 +27,7 @@ public class TokenController {
     }
 
     @PostMapping("/auth/google")
-    public ResponseEntity<?> googleSignIn(@RequestBody Map<String, String> request) {
+    public ResponseEntity<String> googleSignIn(@RequestBody Map<String, String> request) {
         String idToken = request.get("idToken");
         if (idToken == null) {
             return ResponseEntity.badRequest().body("idToken is required");
@@ -36,7 +36,7 @@ public class TokenController {
     }
 
     @GetMapping("/home")
-    public ResponseEntity<?> home(HttpServletRequest request) {
+    public ResponseEntity<String> home(HttpServletRequest request) {
         String token = (String) request.getSession().getAttribute("AUTH_TOKEN");
         return ResponseEntity.ok("Logged in! Your token: " + token);
     }

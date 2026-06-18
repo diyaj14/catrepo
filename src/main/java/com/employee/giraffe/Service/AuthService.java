@@ -26,7 +26,7 @@ public class AuthService {
         userRepo.save(user);
         return tokenService.generatetoken();
     }
-    public ResponseEntity<?> authenticateWithGoogle(String idToken) {
+    public ResponseEntity<String> authenticateWithGoogle(String idToken) {
         String url = "https://oauth2.googleapis.com/tokeninfo?id_token=" + idToken;
         Map<String, Object> googleResponse = restTemplate.getForObject(url, Map.class);
 
