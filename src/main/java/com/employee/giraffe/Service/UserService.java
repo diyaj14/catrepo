@@ -16,7 +16,4 @@ public class UserService {
         return userRepo.findByUsername(username)
                 .orElseThrow(() -> new UsernameNotFoundException("user not found"));
     }
-
-
-
 }

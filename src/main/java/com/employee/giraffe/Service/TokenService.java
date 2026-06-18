@@ -1,6 +1,7 @@
 package com.employee.giraffe.Service;
 
 import com.employee.giraffe.model.TokenModel;
+import com.employee.giraffe.model.UserModel;
 import com.employee.giraffe.repo.TokenRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -16,34 +17,37 @@ public class TokenService {
 
     @Autowired
     private TokenRepo tokenRepo;
-
-
     //get expiry time from application.propereties
     @Value("${app.security.token-ttl-ms}")
     private long tokenTtlMs;
-
-
+    public String generateTokenForUser(UserModel user) {
+        String token = UUID.randomUUID().toString();
+        TokenModel entity = new TokenModel();
+        entity.setToken(token);
+        entity.setUser(user);
+        entity.setCreatedAt(LocalDateTime.now());
+        entity.setExpiresAt(LocalDateTime.now().plusMinutes(tokenTtlMs / 60000));
+        tokenRepo.save(entity);
+        return token;
+    }
     //uuid token logic
-    public ResponseEntity<?> generatetoken() {
+    public ResponseEntity<String> generatetoken() {
         String token = UUID.randomUUID().toString();
         TokenModel entity = new TokenModel();
         entity.setToken(token);
         entity.setCreatedAt(LocalDateTime.now());
         entity.setExpiresAt(LocalDateTime.now().plusMinutes(tokenTtlMs / 60000));
         tokenRepo.save(entity);
-        return new ResponseEntity<>(token, HttpStatus.OK);
+        return ResponseEntity.ok(token);
     }
-
     //validate against expiration
-    public boolean isTokenValid(String token) {
-         TokenModel Token=tokenRepo.findByToken(token).orElse(null);
+    public boolean isTokenValid(String reqToken) {
+         TokenModel token=tokenRepo.findByToken(reqToken).orElse(null);
 
-        if (Token==null)
+        if (token==null)
                 return false;
-        if (Token.getExpiresAt().isAfter(LocalDateTime.now()))
+        if (token.getExpiresAt().isAfter(LocalDateTime.now()))
               return true;
         return false;
     }
-
-
 }

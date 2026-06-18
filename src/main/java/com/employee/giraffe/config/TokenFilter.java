@@ -21,29 +21,25 @@ public class TokenFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        return request.getRequestURI().equals("/auth/token") || request.getRequestURI().equals("/auth/signup");
+        String uri = request.getRequestURI();
+        return uri.equals("/auth/token") || uri.equals("/auth/signup") || uri.equals("/auth/google") || uri.equals("/home") || uri.startsWith("/oauth2/") || uri.startsWith("/login/");
     }
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
-        String header= request.getHeader("Authorization");
-        if (header==null){
-            response.sendError(HttpServletResponse.SC_BAD_REQUEST,"No token header provided");
-            
-        } else {
-            String token=header.substring(7);
-            if(tokenService.isTokenValid(token)){
+        String header = request.getHeader("Authorization");
+
+        if (header != null && header.startsWith("Bearer ")) {
+            String token = header.substring(7);
+            if (tokenService.isTokenValid(token)) {
                 UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(token, null, Collections.emptyList());
                 SecurityContextHolder.getContext().setAuthentication(auth);
-                filterChain.doFilter(request, response);
-
+            } else {
+                response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Illegal stuff");
+                return;
             }
-            else{
-                response.sendError(HttpServletResponse.SC_UNAUTHORIZED,"Illegal stuff");
-            }
-            
         }
 
-
+        filterChain.doFilter(request, response);
     }
 }

@@ -7,7 +7,8 @@ import com.employee.giraffe.dto.PaginationMetadata;
 import com.employee.giraffe.mapper.UserMapper;
 import com.employee.giraffe.mapper.UserMapper   ;
 import com.employee.giraffe.model.employeemodel;
-import com.employee.giraffe.repo.EmployeRepo;
+import com.employee.giraffe.repo.EmployeeRepo;
+import com.employee.giraffe.repo.EmployeeRepo;
 import org.springframework.data.domain.Page;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
@@ -27,13 +28,13 @@ import java.util.List;
 @Service
 public class EmpService {
     @Autowired
-    private EmployeRepo employerepo;
+    private EmployeeRepo employeeRepo;
     @Autowired
     private UserMapper usermapper;
     @Autowired
     private Clock clock;
     public ApiResponse<EmployeeResponse> readEmpId(int id) {
-        EmployeeResponse employee= employerepo.findById(id)
+        EmployeeResponse employee= employeeRepo.findById(id)
                 .map(usermapper::toResponse)
                 .orElse(null);
         if (employee==null){
@@ -44,13 +45,13 @@ public class EmpService {
 
     public ApiResponse<EmployeeResponse> insert(EmployeeRequest request) {
         employeemodel emp = usermapper.toEntity(request);
-        if (employerepo.existsById(emp.getId())) {
+        if (employeeRepo.existsById(emp.getId())) {
             return new ApiResponse<>("failed", "employee with this id already exsists", null, null);
         }
 
         emp.setExperience(calcSalary(request.getJoined()).get("experience"));
         emp.setSalary(calcSalary(request.getJoined()).get("salary"));
-        emp = employerepo.save(emp);
+        emp = employeeRepo.save(emp);
         EmployeeResponse dto=usermapper.toResponse(emp);
 
 
@@ -68,7 +69,7 @@ public class EmpService {
 
 
         Pageable pageable = PageRequest.of(page,size,sort);
-        Page<employeemodel> models = employerepo.findAll(pageable);
+        Page<employeemodel> models = employeeRepo.findAll(pageable);
         List<EmployeeResponse> dto=models.map(usermapper::toResponse).getContent();
         PaginationMetadata metadata = new PaginationMetadata(
                 models.getNumber(),
@@ -83,18 +84,18 @@ public class EmpService {
     }
 
     public ApiResponse<EmployeeResponse> delete(int id) {
-        employeemodel employee = employerepo.findById(id)
+        employeemodel employee = employeeRepo.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Employee with ID not found"
                 ));
         EmployeeResponse emp=usermapper.toResponse(employee);
 
-        employerepo.delete(employee);
+        employeeRepo.delete(employee);
         return new ApiResponse<>("success","Emplpoyee deleted succesfully",emp, null);
     }
 
     public ApiResponse<EmployeeResponse> updateEmployee(EmployeeRequest request, Integer id) {
-        employeemodel emp = employerepo.findById(id).orElse(null);
+        employeemodel emp = employeeRepo.findById(id).orElse(null);
         EmployeeResponse employee=usermapper.toResponse(emp);
 
         if (emp == null) {
@@ -107,7 +108,7 @@ public class EmpService {
                 emp.setSalary(calcSalary(request.getJoined()).get("salary"));
 
 
-        employerepo.save(emp);
+        employeeRepo.save(emp);
         EmployeeResponse empy=usermapper.toResponse(emp);
 
         return new ApiResponse<>("sucess","Updated",empy,null);

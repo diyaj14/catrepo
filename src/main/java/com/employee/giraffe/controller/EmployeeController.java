@@ -3,13 +3,13 @@ package com.employee.giraffe.controller;
 
 import com.employee.giraffe.Service.AuthService;
 import com.employee.giraffe.Service.EmpService;
-import com.employee.giraffe.Service.UserService;
 import com.employee.giraffe.dto.ApiResponse;
 import com.employee.giraffe.dto.AuthRequest;
 import com.employee.giraffe.dto.EmployeeRequest;
 import com.employee.giraffe.dto.EmployeeResponse;
 import jakarta.validation.Valid;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,13 +18,11 @@ import java.util.List;
 
 
 @RestController
+@RequiredArgsConstructor
 public class EmployeeController {
 
-    @Autowired
-    private EmpService empService;
-
-    @Autowired
-    private AuthService authService;
+    private final EmpService empService;
+    private final AuthService authService;
 
     @PostMapping("/insert")
     public ApiResponse<EmployeeResponse> insert(@Valid @RequestBody EmployeeRequest request) {
@@ -58,8 +56,11 @@ public class EmployeeController {
     }
 
     @PostMapping("/auth/signup")
-    public ResponseEntity<?> signup(@RequestBody AuthRequest authRequest){
+    public ResponseEntity<String> signup(@RequestBody AuthRequest authRequest){
         return authService.register(authRequest);
     }
+
+
+
 }
 
