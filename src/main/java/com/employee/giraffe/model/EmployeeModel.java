@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 @Entity
 @Data
 @Table(name="employeemodel")
-public class employeemodel {
+public class EmployeeModel {
     @Id
     private Integer id;
     private String name;
@@ -16,4 +16,7 @@ public class employeemodel {
     private LocalDateTime dob;
     private LocalDateTime joined;
     private long salary;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "department_id")
+    private Department department;
 }

@@ -1,6 +1,6 @@
 package com.employee.giraffe.config;
 
-import com.employee.giraffe.Service.TokenService;
+import com.employee.giraffe.service.TokenService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;

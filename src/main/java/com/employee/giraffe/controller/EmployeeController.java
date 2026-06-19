@@ -1,20 +1,18 @@
 package com.employee.giraffe.controller;
 
-import com.employee.giraffe.Service.AuthService;
-import com.employee.giraffe.Service.EmpService;
+import com.employee.giraffe.service.AuthService;
+import com.employee.giraffe.service.EmpService;
 import com.employee.giraffe.dto.ApiResponse;
 import com.employee.giraffe.dto.AuthRequest;
 import com.employee.giraffe.dto.EmployeeRequest;
 import com.employee.giraffe.dto.EmployeeResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.apache.tomcat.util.net.openssl.ciphers.Authentication;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.web.bind.annotation.*;
 
-import java.net.Authenticator;
 import java.util.List;
 
 @RestController
@@ -48,16 +46,20 @@ public class EmployeeController {
 
     @PutMapping("/update/{id}")
     public ApiResponse<EmployeeResponse> update(@Valid @RequestBody EmployeeRequest request, @PathVariable Integer id) {
-        return empService.updateEmployee(request, id);
-    }
 
-    @GetMapping("/welcome/{name}")
-    public ApiResponse<?> welcome(@PathVariable String name){
-        return empService.welcome(name);
+        return empService.updateEmployee(request, id);
     }
 
     @PostMapping("/auth/signup")
     public ResponseEntity<String> signup(@RequestBody AuthRequest authRequest){
         return authService.register(authRequest);
     }
+
+    @GetMapping("/search")
+    public ApiResponse<List<EmployeeResponse>> search(@RequestParam(required = false) Integer id,
+                                                      @RequestParam(required = false) String domain,
+                                                      @RequestParam(required = false) String name) {
+        return empService.search(id,name,domain);
+    }
+
 }

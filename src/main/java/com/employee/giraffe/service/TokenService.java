@@ -1,4 +1,4 @@
-package com.employee.giraffe.Service;
+package com.employee.giraffe.service;
 
 import com.employee.giraffe.model.TokenModel;
 import com.employee.giraffe.model.UserModel;

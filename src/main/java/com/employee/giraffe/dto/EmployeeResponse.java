@@ -16,4 +16,7 @@ public class EmployeeResponse {
     private long salary;
     private LocalDateTime dob;
     private LocalDateTime joined;
+    private int department_id;
+    private String department_name;
+
 }

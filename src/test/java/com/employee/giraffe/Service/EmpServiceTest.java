@@ -3,17 +3,16 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import com.employee.giraffe.model.EmployeeModel;
+import com.employee.giraffe.service.EmpService;
 import com.employee.giraffe.mapper.UserMapper;
 import com.employee.giraffe.repo.EmployeeRepo;
 import org.mockito.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import com.employee.giraffe.model.employeemodel;
 import com.employee.giraffe.dto.EmployeeRequest;
 import com.employee.giraffe.dto.EmployeeResponse;
 import com.employee.giraffe.dto.ApiResponse;
-import com.employee.giraffe.mapper.UserMapper;
-import com.employee.giraffe.repo.EmployeeRepo;
 //import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import java.time.Clock;
@@ -62,7 +61,7 @@ public class EmpServiceTest {
         //2.set clock value
         setFixedClock("2026-06-10T12:00:00");
         //3.create an employee model
-        employeemodel fakeEntity = new employeemodel();
+        EmployeeModel fakeEntity = new EmployeeModel();
         fakeEntity.setId(1);
         fakeEntity.setJoined(request.getJoined());
         //4.Setting things up to drive test
@@ -70,11 +69,11 @@ public class EmpServiceTest {
         when(employeeRepo.existsById(1)).thenReturn(false);
         when(employeeRepo.save(any())).thenAnswer(invocation -> invocation.getArgument(0));
         when(usermapper.toResponse(any())).thenReturn(new EmployeeResponse());
-        ArgumentCaptor<employeemodel> captor = ArgumentCaptor.forClass(employeemodel.class);
+        ArgumentCaptor<EmployeeModel> captor = ArgumentCaptor.forClass(EmployeeModel.class);
         //ACT
         ApiResponse<EmployeeResponse> result = empService.insert(request);
         verify(employeeRepo).save(captor.capture());
-        employeemodel savedEntity = captor.getValue();
+        EmployeeModel savedEntity = captor.getValue();
         //ASSERT
         assertEquals(expectedSalary, savedEntity.getSalary());
     }

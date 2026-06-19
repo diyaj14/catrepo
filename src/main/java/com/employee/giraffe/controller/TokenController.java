@@ -1,7 +1,7 @@
 package com.employee.giraffe.controller;
 
-import com.employee.giraffe.Service.AuthService;
-import com.employee.giraffe.Service.TokenService;
+import com.employee.giraffe.service.AuthService;
+import com.employee.giraffe.service.TokenService;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

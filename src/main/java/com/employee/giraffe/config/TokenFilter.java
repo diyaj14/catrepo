@@ -1,6 +1,6 @@
 package com.employee.giraffe.config;
 
-import com.employee.giraffe.Service.TokenService;
+import com.employee.giraffe.service.TokenService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -32,10 +32,16 @@ public class TokenFilter extends OncePerRequestFilter {
                 UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(token, null, Collections.emptyList());
                 SecurityContextHolder.getContext().setAuthentication(auth);
             } else {
-                response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Illegal stuff");
+                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                response.setContentType("application/json");
+                response.getWriter().write(
+                        "{\"status\":\"failed\",\"message\":\"Illegal stuff\",\"data\":null,\"metadata\":null}"
+                );
+                response.getWriter().flush();
                 return;
             }
         }
+
         filterChain.doFilter(request, response);
     }
 }

@@ -4,7 +4,7 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-import com.employee.giraffe.Service.EmpService;
+import com.employee.giraffe.service.EmpService;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.employee.giraffe.dto.EmployeeRequest;
 import java.util.Arrays;
@@ -24,7 +24,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.web.servlet.MockMvc;
 import org.junit.jupiter.api.extension.ExtendWith;
 
-import com.employee.giraffe.Service.EmpService;
 import com.employee.giraffe.dto.ApiResponse;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.http.MediaType;
