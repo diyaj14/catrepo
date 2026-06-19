@@ -8,13 +8,13 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
-
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
 @RestControllerAdvice
 public class Global {
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiErrorResponse> handleValidationExceptions(MethodArgumentNotValidException ex) {
         Map<String, String> validations = new HashMap<>();
@@ -32,6 +32,7 @@ public class Global {
         );
         return new ResponseEntity<>(errorPayload, HttpStatus.BAD_REQUEST);
     }
+
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<ApiErrorResponse> handleResponseStatus(ResponseStatusException ex) {
         ApiErrorResponse error = new ApiErrorResponse(
@@ -43,6 +44,7 @@ public class Global {
         );
         return new ResponseEntity<>(error, ex.getStatusCode());
     }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiErrorResponse> handleAllExceptions(Exception ex) {
         ApiErrorResponse error = new ApiErrorResponse(

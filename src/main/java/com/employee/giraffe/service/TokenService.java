@@ -38,6 +38,7 @@ public class TokenService {
         tokenRepo.save(entity);
         return ResponseEntity.ok(token);
     }
+
     //validate against expiration
     public boolean isTokenValid(String reqToken) {
          TokenModel token=tokenRepo.findByToken(reqToken).orElse(null);

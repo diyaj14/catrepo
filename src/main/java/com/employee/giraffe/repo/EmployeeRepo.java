@@ -11,7 +11,7 @@ import java.util.List;
 public interface EmployeeRepo extends JpaRepository<EmployeeModel,Integer> {
     List<EmployeeModel> findByDomain(String domain);
     List<EmployeeModel> findByName(String name);
-    @Query(value = "SELECT e FROM EmployeeModel e JOIN FETCH e.department",
+    @Query(value = "SELECT e FROM EmployeeModel e JOIN FETCH e.dept_id",
            countQuery = "SELECT COUNT(e) FROM EmployeeModel e")
     Page<EmployeeModel> findAllWithDepartment(Pageable pageable);
 }

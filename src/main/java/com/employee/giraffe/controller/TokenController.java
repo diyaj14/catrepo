@@ -22,6 +22,7 @@ public class TokenController {
     public ResponseEntity<String> generateToken() {
         return tokenservice.generatetoken();
     }
+
     @PostMapping("/auth/google")
     public ResponseEntity<String> googleSignIn(@RequestBody Map<String, String> request) {
         String idToken = request.get("idToken");
@@ -30,6 +31,7 @@ public class TokenController {
         }
         return authService.authenticateWithGoogle(idToken);
     }
+
     @GetMapping("/home")
     public ResponseEntity<String> home(HttpServletRequest request) {
         String token = (String) request.getSession().getAttribute("AUTH_TOKEN");

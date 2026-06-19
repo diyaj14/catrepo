@@ -18,5 +18,4 @@ public class EmployeeResponse {
     private LocalDateTime joined;
     private int department_id;
     private String department_name;
-
 }

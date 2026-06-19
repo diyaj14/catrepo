@@ -16,6 +16,7 @@ import java.io.IOException;
 @Component
 @RequiredArgsConstructor
 public class TokenFilter extends OncePerRequestFilter {
+
     private final TokenService tokenService;
 
     @Override
@@ -23,6 +24,7 @@ public class TokenFilter extends OncePerRequestFilter {
         String uri = request.getRequestURI();
         return uri.equals("/auth/token") || uri.equals("/auth/signup") || uri.equals("/auth/google") || uri.equals("/home") || uri.startsWith("/oauth2/") || uri.startsWith("/login/");
     }
+
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         String header = request.getHeader("Authorization");
@@ -41,7 +43,6 @@ public class TokenFilter extends OncePerRequestFilter {
                 return;
             }
         }
-
         filterChain.doFilter(request, response);
     }
 }

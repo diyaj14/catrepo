@@ -18,5 +18,5 @@ public class EmployeeModel {
     private long salary;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "department_id")
-    private Department department;
+    private Department dept_id;
 }

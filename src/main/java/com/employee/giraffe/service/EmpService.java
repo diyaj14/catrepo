@@ -103,7 +103,6 @@ public class EmpService {
         HashMap<String,Long> calcSalary(LocalDateTime joinTime) {
         Duration totalTime = Duration.between(joinTime, LocalDateTime.now(clock));
         long days = totalTime.toDays();
-//       emp.setSalary((int)days*1000);
             HashMap<String,Long> hash=new HashMap<>();
             hash.put("salary",days*1000);
             hash.put("experience",days/365);
@@ -113,8 +112,17 @@ public class EmpService {
     public static ApiResponse<?> welcome(String name){
         return new ApiResponse<>("success","Wishing you a great journey ", "Welcome " + name,null);
     }
+
     public ApiResponse<List<EmployeeResponse>> search(Integer id, String name, String domain) {
         List<EmployeeModel> employees;
+/* A switch expression wouldn't improve readability or performance for this case. If you really wanted to use switch, you'd need to
+     precompute a discriminator:
+     var discriminator = id != null ? "id" :
+                        name != null && !name.isBlank() ? "name" :
+                        domain != null && !domain.isBlank() ? "domain" : "none";
+     switch (discriminator) { ... }
+      But that's objectively worse — more code, no performance gain. Keep the if-else.
+*/
         if (id != null) {
             EmployeeModel emp = employeeRepo.findById(id).orElse(null);
             employees = emp != null ? List.of(emp) : List.of();

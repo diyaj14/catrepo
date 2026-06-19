@@ -9,9 +9,11 @@ import java.util.List;
 
 @Mapper(componentModel="spring")
 public interface UserMapper {
+
     EmployeeModel toEntity(EmployeeRequest request);
-    @Mapping(source = "department.id", target = "department_id")
-    @Mapping(source = "department.department", target = "department_name")
+    @Mapping(source = "dept_id.id", target = "department_id")
+    @Mapping(source = "dept_id.department", target = "department_name")
     EmployeeResponse toResponse(EmployeeModel entity);
     List<EmployeeResponse> toResponseList(List<EmployeeModel> entities);
+
 }

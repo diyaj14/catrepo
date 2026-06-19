@@ -12,12 +12,12 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
 public class EmployeeController {
+
     private final EmpService empService;
     private final AuthService authService;
 
@@ -46,7 +46,6 @@ public class EmployeeController {
 
     @PutMapping("/update/{id}")
     public ApiResponse<EmployeeResponse> update(@Valid @RequestBody EmployeeRequest request, @PathVariable Integer id) {
-
         return empService.updateEmployee(request, id);
     }
 
