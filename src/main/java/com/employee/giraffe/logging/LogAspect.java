@@ -12,19 +12,23 @@ import org.springframework.stereotype.Component;
 @Aspect
 @Component
 public class LogAspect {
+
     public static final Logger LOGGER= LoggerFactory.getLogger(LogAspect.class);
 
-    @Before("execution(* com.employee.giraffe.Service.empService.insert*(..)) || execution(* com.employee.giraffe.Service.empService.read*(..)) || execution(* com.employee.giraffe.Service.empService.update*(..))")
+    @Before("execution(* com.employee.giraffe.service.EmpService.insert*(..)) || execution(* com.employee.giraffe.service.EmpService.read*(..)) || execution(* com.employee.giraffe.service.EmpService.update*(..)) || execution(* com.employee.giraffe.service.AuthService.register*(..)) || execution(* com.employee.giraffe.service.DepartmentService.readAll*(..))" )
     public void logMethod1Call(JoinPoint jp){
         LOGGER.info("EXECUTING METHOD " + jp.getSignature().getName());
     }
-    @After("execution(* com.employee.giraffe.Service.empService.insert*(..)) || execution(* com.employee.giraffe.Service.empService.read*(..)) || execution(* com.employee.giraffe.Service.empService.update*(..))")
+
+    @After("execution(* com.employee.giraffe.service.EmpService.insert*(..)) || execution(* com.employee.giraffe.service.EmpService.read*(..)) || execution(* com.employee.giraffe.service.EmpService.update*(..)) || execution(* com.employee.giraffe.service.AuthService.register*(..)) || execution(* com.employee.giraffe.service.DepartmentService.readAll*(..))")
     public void logmethodexecute(JoinPoint jp) {
         LOGGER.info("EXECUTED METHOD " + jp.getSignature().getName());
     }
-    @AfterThrowing("execution(* com.employee.giraffe.Service.empService.insert*(..)) || execution(* com.employee.giraffe.Service.empService.read*(..)) || execution(* com.employee.giraffe.Service.empService.update*(..))")
+
+    @AfterThrowing("execution(* com.employee.giraffe.service.EmpService.insert*(..)) || execution(* com.employee.giraffe.service.EmpService.read*(..)) || execution(* com.employee.giraffe.service.EmpService.update*(..)) || execution(* com.employee.giraffe.service.AuthService.register*(..)) || execution(* com.employee.giraffe.service.DepartmentService.readAll*(..))")
     public void logmethoderror(JoinPoint jp) {
         LOGGER.info("ERROR Vannee " + jp.getSignature().getName());
     }
+
 }
 

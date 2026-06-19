@@ -1,6 +1,6 @@
 package com.employee.giraffe.config;
 
-import com.employee.giraffe.Service.TokenService;
+import com.employee.giraffe.service.TokenService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
@@ -24,7 +24,6 @@ import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.security.core.Authentication;
 import java.util.Map;
 
-
 @Configuration
 @EnableWebSecurity
 @RequiredArgsConstructor
@@ -46,7 +45,6 @@ public class SecurityConfig {
                     .userInfoEndpoint(userInfo -> userInfo.userService(oAuth2UserService()))
                     .successHandler(authenticationSuccessHandler(tokenService, userRepo))
                 );
-
         return http.build();
     }
 
@@ -54,18 +52,22 @@ public class SecurityConfig {
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
+
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
         return config.getAuthenticationManager();
     }
+
     @Bean
     public RestTemplate restTemplate() {
         return new RestTemplate();
     }
+
     @Bean
     public OAuth2UserService<OAuth2UserRequest, OAuth2User> oAuth2UserService() {
         return new DefaultOAuth2UserService();
     }
+
     @Bean
     public AuthenticationSuccessHandler authenticationSuccessHandler(TokenService tokenService, UserRepo userRepo) {
         return (HttpServletRequest request, HttpServletResponse response, Authentication authentication) -> {
